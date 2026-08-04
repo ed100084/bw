@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171713" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171713'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d8ff58' stroke-width='7'/%3E%3Cpath d='M32 14a18 18 0 010 36z' fill='%23d8ff58'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="一個完全在瀏覽器本機運作的照片互動實驗。"
+    />
+    <title>TOUCH LAB — 私人互動實驗</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Touch Lab 首頁">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>TOUCH LAB</span>
+          <small>私人互動實驗</small>
+        </a>
+        <div class="privacy-pill">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          照片只留在這個分頁
+        </div>
+      </header>
+
+      <section class="workspace">
+        <section class="stage-panel" aria-labelledby="stage-title">
+          <div class="stage-heading">
+            <div>
+              <p class="eyebrow">INTERACTION 01</p>
+              <h1 id="stage-title">每個部位，都有自己的反應。</h1>
+            </div>
+            <div class="mood-readout" aria-live="polite">
+              <span class="mood-label">現在心情</span>
+              <strong id="moodText">有點好奇</strong>
+            </div>
+          </div>
+
+          <div class="stage-wrap" id="stageWrap">
+            <canvas id="puppetCanvas" aria-label="照片互動區"></canvas>
+            <div class="stage-grain" aria-hidden="true"></div>
+            <div class="action-toast" id="actionToast" aria-live="polite">
+              慢慢摸摸看
+            </div>
+            <div class="gesture-legend" aria-hidden="true">
+              <span><i class="gesture-dot slow"></i>慢速＝撫摸</span>
+              <span><i class="gesture-dot fast"></i>掃臉＝巴掌</span>
+              <span><i class="gesture-dot fast"></i>掃腳＝跌倒</span>
+              <span><i class="gesture-dot hold"></i>長按＝抓取</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="角色控制面板">
+          <div class="panel-section upload-section">
+            <p class="step-number">01 / 選擇角色</p>
+            <h2>換上你的角色臉孔</h2>
+            <p class="support-copy">
+              不經過伺服器、不會儲存。關閉分頁，照片就消失。
+            </p>
+            <input id="photoInput" type="file" accept="image/*" hidden />
+            <button class="upload-button" id="uploadButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V14" />
+              </svg>
+              <span>選擇一張照片</span>
+            </button>
+            <p class="file-status" id="fileStatus">目前使用示範角色</p>
+          </div>
+
+          <div class="panel-section crop-section" id="cropControls">
+            <div class="section-title-row">
+              <p class="step-number">02 / 調整構圖</p>
+              <button class="text-button" id="resetCrop" type="button">重設</button>
+            </div>
+            <label class="range-field">
+              <span>臉孔縮放</span>
+              <output id="zoomValue">100%</output>
+              <input id="zoomRange" type="range" min="100" max="240" value="100" />
+            </label>
+            <label class="range-field">
+              <span>左右位置</span>
+              <output id="xValue">置中</output>
+              <input id="xRange" type="range" min="0" max="100" value="50" />
+            </label>
+            <label class="range-field">
+              <span>上下位置</span>
+              <output id="yValue">置中</output>
+              <input id="yRange" type="range" min="0" max="100" value="50" />
+            </label>
+          </div>
+
+          <div class="panel-section response-section">
+            <p class="step-number">03 / 反應強度</p>
+            <div class="intensity-options" role="group" aria-label="反應強度">
+              <button type="button" data-intensity="0.65">溫和</button>
+              <button type="button" data-intensity="1" class="active">自然</button>
+              <button type="button" data-intensity="1.45">誇張</button>
+            </div>
+            <label class="sound-toggle">
+              <span>
+                <strong>互動音效</strong>
+                <small>聲音會依照動作力度改變</small>
+              </span>
+              <input id="soundToggle" type="checkbox" checked />
+              <i aria-hidden="true"></i>
+            </label>
+          </div>
+
+          <button class="clear-button" id="clearMarks" type="button">
+            清除痕跡，讓角色冷靜一下
+          </button>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
